@@ -764,7 +764,10 @@ export class MorphoAaveV3Adapter extends MorphoAaveV3DataEmitter {
 
     return await Promise.all(
       this._marketsList!.map(async (underlyingAddress) => {
-        const marketConfig = this._marketsConfigs[underlyingAddress]!;
+        const marketConfig = this._marketsConfigs[underlyingAddress];
+
+        // Skip if marketConfig is null/undefined
+        if (!marketConfig) return;
 
         const {
           eModeCategoryData: { eModeId, priceSource },
